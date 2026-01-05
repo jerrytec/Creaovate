@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rent Media Equipment | Creovate-style Marketplace</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #1bb273;
+      --dark: #1a2e4b;
+      --text: #333;
+      --muted: #777;
+      --bg: #f7f9fc;
+      --card: #ffffff;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: var(--offwhite);
+      color: var(--charcoal);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* HEADER */
+    header {
+      background: #fff;
+      border-bottom: 1px solid #eee;
+      padding: 16px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--dark);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* HERO */
+    .hero {
+      max-width: 1200px;
+      margin: 60px auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 40px;
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      line-height: 1.2;
+      color: var(--dark);
+    }
+
+    .hero p {
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    .search-box {
+      background: #fff;
+      padding: 20px;
+      border-radius: var(--radius);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+      margin-top: 24px;
+    }
+
+    .search-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .search-grid input,
+    .search-grid select {
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      font-size: 14px;
+    }
+
+    .search-grid button {
+      grid-column: span 4;
+      margin-top: 10px;
+    }
+
+    /* TRUST STRIP */
+    .trust {
+      background: #fff;
+      border-top: 1px solid #eee;
+      border-bottom: 1px solid #eee;
+      padding: 24px;
+    }
+
+    .trust-grid {
+      max-width: 1200px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      text-align: center;
+    }
+
+    .trust-item strong {
+      font-size: 18px;
+      color: var(--dark);
+    }
+
+    .trust-item span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* EQUIPMENT GRID */
+    .section {
+      max-width: 1200px;
+      margin: 60px auto;
+      padding: 0 24px;
+    }
+
+    .section h2 {
+      font-size: 28px;
+      margin-bottom: 20px;
+      color: var(--dark);
+    }
+
+    .equipment-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .equipment-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+    }
+
+    .equipment-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .equipment-body {
+      padding: 16px;
+    }
+
+    .equipment-body h4 {
+      margin: 0;
+      font-size: 16px;
+      color: var(--dark);
+    }
+
+    .equipment-meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 6px 0;
+    }
+
+    .price {
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    .rating {
+      font-size: 13px;
+      margin-top: 6px;
+      color: #f4b400;
+    }
+
+    /* CTA */
+    .cta {
+      background: linear-gradient(135deg, var(--dark), #0f1f33);
+      color: #fff;
+      padding: 60px 24px;
+      text-align: center;
+      margin-top: 80px;
+    }
+
+    .cta h2 {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .cta p {
+      opacity: 0.85;
+      margin-bottom: 24px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #0f1f33;
+      color: #cbd5e1;
+      padding: 40px 24px;
+      font-size: 14px;
+    }
+
+    .footer-grid {
+      max-width: 1200px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    footer strong {
+      color: #fff;
+    }
+
+
+
+
+
+
+
+
+    /* IMAGE SLIDER (Hero Right) */
+.slider {
+  position: relative;
+  width: 100%;
+  height: 370px;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+}
+
+.slides {
+  display: flex;
+  height: 100%;
+  transition: transform 0.5s ease-in-out;
+}
+
+.slides img {
+  width: 100%;
+  height: 370px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/* Navigation arrows */
+.slider .nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.45);
+  color: #fff;
+  border: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slider .prev { left: 12px; }
+.slider .next { right: 12px; }
+
+/* Dots */
+.dots {
+  position: absolute;
+  bottom: 12px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  background: rgba(255,255,255,0.6);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.dot.active {
+  background: var(--primary);
+}
+
+
+
+
+
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .search-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .search-grid button {
+        grid-column: span 1;
+      }
+
+      .trust-grid,
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">Creovate Rentals</div>
+    <div class="nav-links">
+      <a href="#">Browse Equipment</a>
+      <a href="#">How it works</a>
+      <a href="#">List your gear</a>
+      <button class="btn-primary">Sign Up</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>Rent professional media equipment from verified owners</h1>
+    <p>Cameras, lenses, lighting, audio gear, drones and studio kits. Fully insured. Flexible pricing. Local pickup.</p>
+
+    <div class="search-box">
+      <div class="search-grid">
+        <input type="text" placeholder="Search equipment (e.g. Sony FX3)" />
+        <select>
+          <option>Category</option>
+          <option>Cameras</option>
+          <option>Lenses</option>
+          <option>Lighting</option>
+          <option>Audio</option>
+        </select>
+        <input type="text" placeholder="City" />
+        <input type="date" />
+        <button class="btn-primary">Search equipment</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="slider">
+  <div class="slides">
+    <img src="https://images.unsplash.com/photo-1580298321240-43ae28e4dfa0?w=900&auto=format&fit=crop&q=60" alt="Camera gear">
+    <img src="https://images.unsplash.com/photo-1564064927589-19a68c199e42?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8c291bmQlMjBtaXhlcnxlbnwwfHwwfHx8MA%3D%3D" alt="Studio lighting">
+    <img src="https://images.unsplash.com/photo-1701120287047-3207148c1a68?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NDN8fGNhbWVyYSUyMGxpZ2h0fGVufDB8fDB8fHww" alt="Video equipment">
+    <img src="https://images.unsplash.com/photo-1620651575627-2d83969add21?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTM4fHxGaWxtbWFraW5nJTIwZ2VhcnxlbnwwfHwwfHx8MA%3D%3D" alt="Filmmaking gear">
+  </div>
+
+  <button class="nav prev">&#10094;</button>
+  <button class="nav next">&#10095;</button>
+
+  <div class="dots">
+    <span class="dot active"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+  </div>
+</div>
+
+</section>
+
+<section class="trust">
+  <div class="trust-grid">
+    <div class="trust-item">
+      <strong>Verified owners</strong><br/>
+      <span>ID & gear checks</span>
+    </div>
+    <div class="trust-item">
+      <strong>Insurance covered</strong><br/>
+      <span>Damage & theft protection</span>
+    </div>
+    <div class="trust-item">
+      <strong>Secure payments</strong><br/>
+      <span>Escrow-based rentals</span>
+    </div>
+    <div class="trust-item">
+      <strong>Flexible rentals</strong><br/>
+      <span>Hourly, daily, weekly</span>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Popular equipment near you</h2>
+
+  <div class="equipment-grid">
+
+    <div class="equipment-card">
+      <img src="https://images.unsplash.com/photo-1726674830069-1b91cc8271c0?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NzJ8fFNvbnklMjBGWDN8ZW58MHx8MHx8fDA%3D" alt="">
+      <div class="equipment-body">
+        <h4>Sony FX3 Cinema Camera</h4>
+        <div class="equipment-meta">Lagos • Camera</div>
+        <div class="rating">★★★★★ (4.9)</div>
+        <div class="price">₦450,000 / day</div>
+      </div>
+    </div>
+
+
+    <div class="equipment-card">
+      <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f" alt="">
+      <div class="equipment-body">
+        <h4>Canon RF 24–70mm Lens</h4>
+        <div class="equipment-meta">Abuja • Lens</div>
+        <div class="rating">★★★★☆ (4.7)</div>
+        <div class="price">₦180,000 / day</div>
+      </div>
+    </div>
+
+
+
+    <div class="equipment-card">
+      <img src="https://cameratrader.ng/wp-content/uploads/2019/09/Aputure-Light-Storm-LS-C120D-II-LED-Light-Kit.jpeg" alt="">
+      <div class="equipment-body">
+        <h4>Aputure Light Storm LS C120D II LED Light Kit</h4>
+        <div class="equipment-meta">Lagos • Lighting</div>
+        <div class="rating">★★★★★ (5.0)</div>
+        <div class="price">₦75,000 / day</div>
+      </div>
+    </div>
+  </div>
+
+
+
+  <div class="equipment-grid">
+    <div class="equipment-card">
+      <img src="https://www.bhphotovideo.com/cdn-cgi/image/fit=scale-down,width=500,quality=95/https://www.bhphotovideo.com/images/images500x500/allen_heath_ah_sq_7_sq_7_48_channel_36_bus_1528242318_1413761.jpg" alt="">
+      <div class="equipment-body">
+        <h4>Allen & Heath SQ-7 48-Channel / 36-Bus Digital Mixer with 32+1 Motorized Faders</h4>
+        <div class="equipment-meta">Lagos • Camera</div>
+        <div class="rating">★★★★★ (4.9)</div>
+        <div class="price">₦500,000 / day</div>
+      </div>
+    </div>
+
+
+
+    <div class="equipment-card">
+      <img src="https://sony.scene7.com/is/image/sonyglobalsolutions/587?$goldenAreaImage$&fmt=png-alpha" alt="">
+      <div class="equipment-body">
+        <h4>Sony FE 400-800MM F6.3-8G OSS Lens</h4>
+        <div class="equipment-meta">Abuja • Lens</div>
+        <div class="rating">★★★★☆ (4.7)</div>
+        <div class="price">₦2500,000 / day</div>
+      </div>
+    </div>
+
+
+
+    <div class="equipment-card">
+      <img src="https://www.bhphotovideo.com/cdn-cgi/image/fit=scale-down,width=500,quality=95/https://www.bhphotovideo.com/images/images500x500/came_tv_d300w_pro_300w_fresnel_tungsten_1501501823_1343513.jpg" alt="">
+      <div class="equipment-body">
+        <h4>CAME-TV Pro 300W Fresnel Tungsten Light with Built-In Dimmer Control</h4>
+        <div class="equipment-meta">Lagos • Lighting</div>
+        <div class="rating">★★★★★ (5.0)</div>
+        <div class="price">₦120,000 / day</div>
+        
+        
+</section>
+
+    <div style="margin-top:12px;display:flex;gap:8px">
+        <button class="secondary" id="btn-load-more">Load more</button>
+      </div>
+
+<section class="cta">
+  <h2>Own gear? Start earning today</h2>
+  <p>List your equipment, set your rules, and get paid securely.</p>
+  <button class="btn-primary">List your equipment</button>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <strong>Creovate Rentals</strong><br/>
+      Trusted media equipment marketplace.
+    </div>
+    <div>
+      <strong>Marketplace</strong><br/>
+      Browse gear<br/>List equipment<br/>Pricing
+    </div>
+    <div>
+      <strong>Company</strong><br/>
+      About<br/>Careers<br/>Contact
+    </div>
+    <div>
+      <strong>Legal</strong><br/>
+      Terms<br/>Privacy<br/>Insurance
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script>
+  const slides = document.querySelector('.slides');
+  const images = document.querySelectorAll('.slides img');
+  const dots = document.querySelectorAll('.dot');
+  const prev = document.querySelector('.prev');
+  const next = document.querySelector('.next');
+
+  let index = 0;
+
+  function showSlide(i) {
+    index = (i + images.length) % images.length;
+    slides.style.transform = `translateX(-${index * 100}%)`;
+    dots.forEach(dot => dot.classList.remove('active'));
+    dots[index].classList.add('active');
+  }
+
+  next.addEventListener('click', () => showSlide(index + 1));
+  prev.addEventListener('click', () => showSlide(index - 1));
+
+  dots.forEach((dot, i) => {
+    dot.addEventListener('click', () => showSlide(i));
+  });
+
+  // Auto-slide (optional but modern)
+  setInterval(() => showSlide(index + 1), 5000);
+</script>
+
+
+</body>
+</html>

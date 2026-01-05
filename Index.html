@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Creovate-like — Media Artisans Marketplace</title>
+  <meta name="description" content="Find the right creatives in Africa. Lightweight and mobile-first for Africa." />
+  <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+
+  <!-- System fonts for fastest load -->
+  <style>
+    :root{
+      --deep-blue:#1A2E4B;
+      --teal:#1BB273;
+      --charcoal:#333333;
+      --offwhite:#FAFAFA;
+      --yellow:#F5C542;
+      --max-width:1100px;
+      --radius:10px;
+    }
+    /* Reset + box sizing */
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:var(--offwhite);
+      color:var(--charcoal);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      -webkit-text-size-adjust:100%;
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;height:auto;display:block}
+
+    /* Layout */
+    .site{max-width:var(--max-width);margin:0 auto;padding:20px}
+    header{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:44px;height:44px;border-radius:8px;background:var(--deep-blue);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    .tag{font-weight:600}
+    nav{display:flex;gap:12px;align-items:center}
+    .cta{background:var(--teal);color:white;padding:8px 12px;border-radius:8px;font-weight:600;border:0}
+    .secondary{background:transparent;padding:8px 12px;border-radius:8px;border:1px solid #e6e6e6}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr;gap:20px;padding:28px 0;align-items:center}
+    .hero-inner{background:white;border-radius:var(--radius);padding:20px;box-shadow:0 4px 18px rgba(10,20,30,0.05)}
+    .headline{font-size:clamp(18px,3.5vw,28px);margin:0 0 8px 0;font-weight:700;color:var(--deep-blue)}
+    .sub{margin:0 0 12px 0;color:#555}
+    .quick-search{display:flex;flex-direction:column;gap:10px}
+    .row{display:flex;gap:8px}
+    .field{flex:1;padding:10px;border-radius:8px;border:1px solid #eee;background:#fff}
+    .btn{background:var(--deep-blue);color:white;padding:10px;border-radius:8px;border:0;font-weight:700}
+
+    /* Featured */
+    .section{margin-top:22px}
+    .section h3{margin:0 0 12px 0}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+    .card{background:white;border-radius:12px;padding:12px;box-shadow:0 6px 20px rgba(12,18,25,0.03);display:flex;flex-direction:column;gap:8px}
+    .avatar{width:100%;height:120px;border-radius:8px;object-fit:cover;background:#f4f4f4}
+    .meta{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .name{font-weight:700}
+    .badge{background:linear-gradient(90deg,var(--teal),#14a56b);color:white;padding:6px 8px;border-radius:8px;font-size:12px}
+
+    /* Footer */
+    footer{margin-top:28px;padding:18px 0;border-top:1px solid #f0f0f0;color:#666;font-size:14px}
+
+    /* Dashboard link quick */
+    .mini {display:flex;gap:8px;align-items:center}
+    .pill{background:#f3f7f6;border-radius:999px;padding:6px 10px;font-weight:600;color:#0b3b2d}
+
+    /* Modal */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(10,12,15,0.45);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+    .modal{background:white;border-radius:12px;max-width:720px;width:100%;padding:18px;box-shadow:0 20px 60px rgba(10,20,30,0.3)}
+    .modal h4{margin-top:0}
+    .modal .form-row{display:flex;gap:8px;margin-top:8px}
+    .close{float:right;background:transparent;border:0;font-weight:700;font-size:18px}
+
+    /* Responsive */
+    @media(min-width:900px){
+      .hero{grid-template-columns:1fr 420px}
+    }
+    /* Tiny accessibility touches */
+    label{font-size:13px;color:#444}
+    input,select,textarea{font:inherit}
+    .muted{font-size:13px;color:#777}
+  </style>
+</head>
+<body>
+  <div class="site" role="main">
+    <!-- Header -->
+    <header>
+      <div class="brand" aria-label="brand">
+        <div class="logo" aria-hidden="true">C</div>
+        <div>
+          <div class="tag">Creovate (MVP)</div>
+          <div style="font-size:12px;color:#666">Trusted media artisans</div>
+        </div>
+      </div>
+
+      <nav aria-label="main navigation">
+        <a class="secondary" href="#how">How it works</a>
+        <a class="secondary" href="#featured">Browse artisans</a>
+        <button class="cta" id="btn-artisan">Join as Artisan</button>
+      </nav>
+    </header> 
+
+    <!-- Hero / Quick Search -->
+    <section class="hero">
+      <div class="hero-inner" aria-labelledby="hero-heading">
+        <h1 id="hero-heading" class="headline">Find the right creative — fast.</h1>
+        <p class="sub">Search by skill, location and availability. Escrow-protected payments. Mobile-first and lightweight for Africa.</p>
+
+        <form id="searchForm" class="quick-search" onsubmit="return handleSearch(event)" autocomplete="off">
+          <div class="row">
+            <select class="field" id="category" aria-label="category">
+              <option value="">All creative fields</option>
+              <option value="photography">Photography</option>
+              <option value="videography">Videography</option>
+              <option value="editing">Video Editing</option>
+              <option value="animation">Animation</option>
+              <option value="audio">Audio / Voice</option>
+            </select>
+            <input class="field" id="city" placeholder="City (e.g., Lagos)" aria-label="city" />
+            <button class="btn" type="submit">Search</button>
+          </div>
+          <div class="row" style="align-items:center;justify-content:space-between">
+            <div class="muted">Need someone now? Use 'Available Now' in artisan profiles.</div>
+            <div class="mini"><span class="pill">Escrow</span><span class="muted">Secure payments</span></div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Quick stats / CTA -->
+      <aside style="display:flex;flex-direction:column;gap:12px">
+        <div style="background:white;padding:14px;border-radius:12px;box-shadow:0 6px 20px rgba(12,18,25,0.03);">
+          <div style="font-size:13px;color:#666">Verified artisans</div>
+          <div style="font-size:24px;font-weight:700;color:var(--deep-blue)">500+</div>
+        </div>
+        <div style="background:linear-gradient(90deg,var(--teal),#14a56b);color:white;padding:14px;border-radius:12px;">
+          <div style="font-size:13px;opacity:0.95">Avg rating</div>
+          <div style="font-size:24px;font-weight:700">4.5 ★</div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- How it works -->
+    <section id="how" class="section" aria-labelledby="how-title">
+      <h3 id="how-title">How it works — 3 easy steps</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">
+        <div class="card">
+          <strong>1. Post or search</strong>
+          <p class="muted" style="margin:0">Tell us what you need — quick brief or instant booking.</p>
+        </div>
+        <div class="card">
+          <strong>2. Match & chat</strong>
+          <p class="muted" style="margin:0">We match with verified artisans; use in-app chat and deliverable milestones.</p>
+        </div>
+        <div class="card">
+          <strong>3. Pay with escrow</strong>
+          <p class="muted" style="margin:0">Funds are held in escrow and released on approval. Safer for both sides.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured artisans -->
+    <section id="featured" class="section" aria-labelledby="featured-title">
+      <h3 id="featured-title">Featured artisans</h3>
+      <div id="grid" class="grid" aria-live="polite">
+        <!-- Cards will be injected by JS for demo purposes -->
+      </div>
+      <div style="margin-top:12px;display:flex;gap:8px">
+        <button class="secondary" id="btn-load-more">Load more</button>
+        <button class="cta" id="btn-post-job" onclick="openBookingModal()">Post a job</button>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>© <strong>Creovate (MVP)</strong> — Built for Nigeria’s creatives</div>
+        <div style="display:flex;gap:12px;align-items:center">
+          <a class="muted" href="#privacy">Privacy</a>
+          <a class="muted" href="#terms">Terms</a>
+          <a class="muted" href="mailto:team@example.com">team@example.com</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Booking / Post Job Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal" role="document">
+      <button class="close" aria-label="Close" id="modalClose">&times;</button>
+      <h4>Post a Job — Quick Brief</h4>
+      <p class="muted">A small deposit will be held in escrow. Replace this with your payment integration (Paystack/Flutterwave).</p>
+
+      <form id="jobForm" onsubmit="return submitJob(event)">
+        <label for="jobTitle">Job title</label>
+        <input id="jobTitle" class="field" required placeholder="e.g., Product photos for Instagram" />
+
+        <div class="form-row" style="margin-top:8px">
+          <select id="jobCategory" class="field" required>
+            <option value="photography">Photography</option>
+            <option value="videography">Videography</option>
+            <option value="editing">Video Editing</option>
+          </select>
+          <input id="jobCity" class="field" placeholder="City" required />
+        </div>
+
+        <label for="budget" style="margin-top:8px">Budget (NGN)</label>
+        <input id="budget" type="number" class="field" placeholder="e.g., 30000" required />
+
+        <label for="desc" style="margin-top:8px">Short description</label>
+        <textarea id="desc" rows="3" class="field" placeholder="What do you need?"></textarea>
+
+        <div style="display:flex;gap:8px;margin-top:12px;justify-content:flex-end">
+          <button type="button" class="secondary" onclick="closeModal()">Cancel</button>
+          <button class="cta" type="submit">Post job</button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- Artisan Signup Modal -->
+  <div class="modal-backdrop" id="artisanBackdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal" role="document">
+      <button class="close" aria-label="Close" id="artisanClose">&times;</button>
+      <h4>Join as an Artisan</h4>
+      <p class="muted">Create your profile, upload sample work, and get verified to win gigs.</p>
+
+      <form id="artisanForm" onsubmit="return submitArtisan(event)">
+        <div style="display:grid;gap:8px">
+          <input id="aName" class="field" placeholder="Your name or brand" required />
+          <input id="aEmail" class="field" type="email" placeholder="Email" required />
+          <input id="aPhone" class="field" placeholder="Phone (WhatsApp preferred)" required />
+          <select id="aSkill" class="field" required>
+            <option value="">Primary skill</option>
+            <option value="photography">Photography</option>
+            <option value="videography">Videography</option>
+            <option value="editing">Video Editing</option>
+          </select>
+          <label class="muted">Upload sample images or portfolio (we recommend links)</label>
+          <input id="aPortfolio" class="field" placeholder="Portfolio URL (Instagram/YouTube/Behance)" />
+        </div>
+
+        <div style="display:flex;gap:8px;margin-top:12px;justify-content:flex-end">
+          <button type="button" class="secondary" onclick="closeArtisanModal()">Cancel</button>
+          <button class="cta" type="submit">Create profile</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Minimal JS: data + functions -->
+  <script>
+    // Demo data (replace with real API responses)
+    const demoArtisans = [
+      { id:1, name:"Tola Adesina", skill:"Photography", city:"Lagos", price:"40,000", img:"https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&w=800&q=60", rating:4.8, badge:true },
+      { id:2, name:"Alex Obi", skill:"Videography", city:"Abuja", price:"60,000", img:"https://images.pexels.com/photos/2896668/pexels-photo-2896668.jpeg?auto=compress&w=800&q=60", rating:4.6, badge:false },
+      { id:3, name:"Sade Films", skill:"Editing", city:"Lagos", price:"25,000", img:"https://images.pexels.com/photos/340140/pexels-photo-340140.jpeg?auto=compress&w=800&q=60", rating:4.9, badge:true },
+      { id:4, name:"Chima Studio", skill:"Photography", city:"Port Harcourt", price:"30,000", img:"https://images.pexels.com/photos/674010/pexels-photo-674010.jpeg?auto=compress&w=800&q=60", rating:4.5, badge:false },
+       { id:5, name:"Augustine Nwakiri", skill:"Photography", city:"Lagos", price:"40,000", img:"https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&w=800&q=60", rating:4.8, badge:true },
+      { id:6, name:"Kenneth Onyetem", skill:"Videography", city:"Abuja", price:"60,000", img:"https://images.pexels.com/photos/2896668/pexels-photo-2896668.jpeg?auto=compress&w=800&q=60", rating:4.6, badge:false },
+      { id:7, name:"Aloba Taiwo", skill:"Editing", city:"Lagos", price:"25,000", img:"https://images.pexels.com/photos/340140/pexels-photo-340140.jpeg?auto=compress&w=800&q=60", rating:4.9, badge:true },
+      { id:8, name:"Ayomide Oloyede", skill:"Photography", city:"Port Harcourt", price:"30,000", img:"https://images.pexels.com/photos/674010/pexels-photo-674010.jpeg?auto=compress&w=800&q=60", rating:4.5, badge:false }
+    ];
+
+    // Render cards
+    const grid = document.getElementById('grid');
+    function renderArtisans(list){
+      grid.innerHTML = '';
+      list.forEach(a => {
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.innerHTML = `
+          <img class="avatar" loading="lazy" alt="${escapeHtml(a.name)} sample" src="${a.img}">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div class="name">${escapeHtml(a.name)}</div>
+              <div class="muted" style="font-size:13px">${escapeHtml(a.skill)} • ${escapeHtml(a.city)}</div>
+            </div>
+            <div style="text-align:right">
+              <div class="badge">${a.badge? 'Verified' : 'New'}</div>
+              <div style="font-weight:700;margin-top:6px">₦${a.price}</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;justify-content:flex-end">
+            <button class="secondary" onclick="viewProfile(${a.id})">Profile</button>
+            <button class="cta" onclick="quickHire(${a.id})">Hire</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // Escape helper
+    function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
+
+    // Initial render
+    renderArtisans(demoArtisans);
+
+    // Search handler (client-side demo)
+    function handleSearch(e){
+      e.preventDefault();
+      const cat = document.getElementById('category').value;
+      const city = document.getElementById('city').value.trim().toLowerCase();
+      const filtered = demoArtisans.filter(a => {
+        return (cat? a.skill.toLowerCase().includes(cat) : true) &&
+               (city? a.city.toLowerCase().includes(city) : true);
+      });
+      renderArtisans(filtered);
+      // In production: POST to /api/search with payload and replace demo data
+      return false;
+    }
+
+    // Modal logic
+    const modalBp = document.getElementById('modalBackdrop');
+    const artBp = document.getElementById('artisanBackdrop');
+    document.getElementById('btn-post-job').addEventListener('click',openBookingModal);
+    function openBookingModal(){ modalBp.style.display='flex'; modalBp.setAttribute('aria-hidden','false'); }
+    function closeModal(){ modalBp.style.display='none'; modalBp.setAttribute('aria-hidden','true'); }
+    document.getElementById('modalClose').addEventListener('click',closeModal);
+
+    document.getElementById('btn-artisan').addEventListener('click',openArtisanModal);
+    function openArtisanModal(){ artBp.style.display='flex'; artBp.setAttribute('aria-hidden','false'); }
+    function closeArtisanModal(){ artBp.style.display='none'; artBp.setAttribute('aria-hidden','true'); }
+    document.getElementById('artisanClose').addEventListener('click',closeArtisanModal);
+
+    // Quick actions
+    function viewProfile(id){
+      const user = demoArtisans.find(x=>x.id===id);
+      alert(user.name + "\\n" + user.skill + " — " + user.city + "\\nRating: " + user.rating + "\\nClick Hire to start a booking.");
+    }
+    function quickHire(id){
+      openBookingModal();
+      // Optionally prefill job form with suggested artisan id
+      document.getElementById('jobTitle').value = `Booking: ${demoArtisans.find(x=>x.id===id).skill} session`;
+    }
+
+    // Form submission (job)
+    async function submitJob(e){
+      e.preventDefault();
+      // Collect values
+      const payload = {
+        title: document.getElementById('jobTitle').value,
+        category: document.getElementById('jobCategory').value,
+        city: document.getElementById('jobCity').value,
+        budget: document.getElementById('budget').value,
+        description: document.getElementById('desc').value
+      };
+      console.log('POST /api/jobs', payload);
+      // Replace with actual payment / escrow flow & backend endpoint
+      // Example:
+      // const res = await fetch('/api/jobs', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify(payload)});
+      // handle response...
+      alert('Job posted (demo). In production this will create a job and start escrow checkout.');
+      closeModal();
+    }
+
+    // Artisan signup handler
+    async function submitArtisan(e){
+      e.preventDefault();
+      const payload = {
+        name: document.getElementById('aName').value,
+        email: document.getElementById('aEmail').value,
+        phone: document.getElementById('aPhone').value,
+        skill: document.getElementById('aSkill').value,
+        portfolio: document.getElementById('aPortfolio').value
+      };
+      console.log('POST /api/artisans', payload);
+      // Replace with actual API call to create artisan account and send verification
+      alert('Thanks — profile created (demo). We will contact you for verification in production.');
+      closeArtisanModal();
+    }
+
+    // Load more sample (demo)
+    document.getElementById('btn-load-more').addEventListener('click',()=> {
+      // In production: call /api/artisans?cursor=...
+      alert('Load more (demo). Replace with API call to fetch more artisans.');
+    });
+
+    // Accessibility: close modals on ESC
+    window.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape'){ closeModal(); closeArtisanModal(); }
+    });
+
+      </script>
+</body>
+</html>
